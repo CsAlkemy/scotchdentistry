@@ -30,7 +30,7 @@ export default function About() {
             <Img
               src={photos.dentistPortrait}
               alt={practice.dentist}
-              className="aspect-[4/5] w-full rounded-[2rem] shadow-card ring-1 ring-brand-100"
+              className="aspect-[4/5] w-full rounded-[2rem] ring-1 ring-brand-100"
             />
           </Reveal>
           <Reveal className="lg:col-span-3" delay={120}>
@@ -96,7 +96,7 @@ export default function About() {
             <Img
               src={photos.chairside}
               alt="Gentle chairside dental care"
-              className="aspect-[5/4] w-full rounded-[2rem] shadow-card ring-1 ring-brand-100"
+              className="aspect-[5/4] w-full rounded-[2rem] ring-1 ring-brand-100"
             />
           </Reveal>
         </div>

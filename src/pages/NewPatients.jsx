@@ -49,7 +49,7 @@ export default function NewPatients() {
             <Img
               src={photos.consultation}
               alt="Welcoming dental consultation"
-              className="aspect-[5/4] w-full rounded-[2rem] shadow-card ring-1 ring-brand-100"
+              className="aspect-[5/4] w-full rounded-[2rem] ring-1 ring-brand-100"
             />
           </Reveal>
           <Reveal delay={120}>
@@ -74,7 +74,7 @@ export default function NewPatients() {
                 </li>
               ))}
             </ul>
-            <p className="mt-6 rounded-2xl bg-white p-5 text-sm text-brand-600 shadow-soft ring-1 ring-brand-100">
+            <p className="mt-6 rounded-2xl bg-white p-5 text-sm text-brand-600 ring-1 ring-brand-100">
               <strong className="text-brand-900">Please bring:</strong> a photo ID, your insurance card,
               and a list of any medications you take. Arriving 10 minutes early helps us get your
               paperwork sorted.
@@ -137,7 +137,7 @@ export default function NewPatients() {
               {faqs.map((f, i) => (
                 <details
                   key={f.q}
-                  className="group rounded-2xl bg-white p-6 shadow-soft ring-1 ring-brand-100/70 open:ring-brand-200"
+                  className="group rounded-2xl bg-white p-6 ring-1 ring-brand-100 open:ring-brand-200"
                   open={i === 0}
                 >
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-brand-900">

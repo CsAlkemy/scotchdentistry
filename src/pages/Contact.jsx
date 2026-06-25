@@ -46,7 +46,7 @@ export default function Contact() {
                   href={c.href}
                   target={c.icon === 'pin' ? '_blank' : undefined}
                   rel="noreferrer"
-                  className="flex items-start gap-4 rounded-2xl bg-white p-6 shadow-soft ring-1 ring-brand-100/70 transition hover:-translate-y-0.5 hover:shadow-card"
+                  className="flex items-start gap-4 rounded-2xl bg-white p-6 ring-1 ring-brand-100 transition hover:-translate-y-0.5"
                 >
                   <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-brand-100 text-brand-600">
                     <Icon name={c.icon} className="h-6 w-6" />
@@ -151,7 +151,7 @@ export default function Contact() {
 
       {/* Map */}
       <section className="container-x pb-20">
-        <Reveal className="overflow-hidden rounded-[2rem] shadow-card ring-1 ring-brand-100">
+        <Reveal className="overflow-hidden rounded-[2rem] ring-1 ring-brand-100">
           <iframe
             title="Map to Scotchtown Dentistry"
             className="h-[420px] w-full"

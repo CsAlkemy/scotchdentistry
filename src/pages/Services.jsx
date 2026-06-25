@@ -21,7 +21,7 @@ export default function Services() {
           {services.map((s, i) => (
             <Reveal key={s.slug}>
               <div
-                className={`grid items-center gap-8 overflow-hidden rounded-[2rem] bg-white shadow-card ring-1 ring-brand-100/70 lg:grid-cols-2 ${
+                className={`grid items-center gap-8 overflow-hidden rounded-[2rem] bg-white ring-1 ring-brand-100 lg:grid-cols-2 ${
                   i % 2 === 1 ? 'lg:[&>*:first-child]:order-2' : ''
                 }`}
               >

@@ -31,7 +31,7 @@ export default function ServiceDetail() {
               <Img
                 src={service.image}
                 alt={service.title}
-                className="aspect-[16/9] w-full rounded-[2rem] shadow-card ring-1 ring-brand-100"
+                className="aspect-[16/9] w-full rounded-[2rem] ring-1 ring-brand-100"
               />
             </Reveal>
             <Reveal className="mt-10" delay={80}>
@@ -44,7 +44,7 @@ export default function ServiceDetail() {
             <div className="mt-10 grid gap-5 sm:grid-cols-2">
               {service.points.map((p, i) => (
                 <Reveal key={p.title} delay={i * 70} className="rounded-2xl bg-brand-50 p-6">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-brand-600 shadow-soft">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-brand-600 ring-1 ring-brand-100">
                     <Icon name="check" className="h-5 w-5" />
                   </span>
                   <h3 className="mt-4 font-semibold text-brand-900">{p.title}</h3>
@@ -103,7 +103,7 @@ export default function ServiceDetail() {
           <div className="mt-10 space-y-4">
             {faqs.slice(0, 4).map((f, i) => (
               <Reveal key={f.q} delay={i * 70}>
-                <details className="group rounded-2xl bg-white p-6 shadow-soft ring-1 ring-brand-100/70 open:ring-brand-200">
+                <details className="group rounded-2xl bg-white p-6 ring-1 ring-brand-100 open:ring-brand-200">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-brand-900">
                     {f.q}
                     <span className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-brand-100 text-brand-600 transition group-open:rotate-45">
