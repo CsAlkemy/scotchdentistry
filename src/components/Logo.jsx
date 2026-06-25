@@ -24,14 +24,14 @@ export default function Logo({ tone = 'light', className = '' }) {
             dark ? 'text-white' : 'text-brand-900'
           }`}
         >
-          Scotchtown
+          Dr. Tomas Torres
         </span>
         <span
-          className={`block text-[11px] font-semibold uppercase tracking-[0.28em] ${
+          className={`block whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.16em] ${
             dark ? 'text-brand-200' : 'text-brand-500'
           }`}
         >
-          Dentistry
+          Caring &amp; Compassionate Dental Care
         </span>
       </span>
     </span>

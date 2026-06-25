@@ -38,7 +38,7 @@ const img = (id, w = 1200) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`
 
 export const photos = {
-  heroSmile: img('1607990281513-2c110a25bd8c', 1600),
+  heroSmile: img('1438761681033-6461ffad8d80', 1600),
   office: img('1629909613654-28e377c37b09', 1400),
   dentistPortrait: img('1612349317150-e413f6a5b16d', 1000),
   chairside: img('1588776814546-1ffcf47267a5', 1400),
@@ -46,7 +46,7 @@ export const photos = {
   family: img('1576091160550-2173dba999ef', 1200),
   toolsFlatlay: img('1609840114035-3c981b782dfe', 1200),
   reception: img('1551601651-2a8555f1a136', 1200),
-  whitening: img('1581585504070-2c63c1f49ec0', 1000),
+  whitening: img('1606811841689-23dfddce3e95', 1000),
   consultation: img('1666214280557-f1b5022eb634', 1000),
 }
 
@@ -73,7 +73,7 @@ export const services = [
     title: 'Cosmetic Dentistry',
     short: 'Veneers, bonding, and smile makeovers designed around your face and goals.',
     icon: 'sparkle',
-    image: img('1581585504070-2c63c1f49ec0', 1200),
+    image: img('1606811841689-23dfddce3e95', 1200),
     intro:
       'A confident smile changes how you show up in the world. We combine artistry with proven techniques to enhance the shape, color, and balance of your teeth — always looking natural, never overdone.',
     points: [
