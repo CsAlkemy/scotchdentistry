@@ -1,22 +1,15 @@
 import { Link } from 'react-router-dom'
 import { practice, services, hours } from '../data'
 import Icon from './Icon'
+import Logo from './Logo'
 
 export default function Footer() {
   return (
     <footer className="mt-24 bg-brand-900 text-brand-100">
       <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Link to="/" className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-600 text-white">
-              <Icon name="tooth" className="h-6 w-6" filled />
-            </span>
-            <span className="leading-tight">
-              <span className="block font-display text-lg text-white">Scotchtown</span>
-              <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-brand-300">
-                Dentistry
-              </span>
-            </span>
+          <Link to="/">
+            <Logo tone="dark" />
           </Link>
           <p className="mt-5 text-sm leading-relaxed text-brand-300">
             Gentle general, cosmetic, and restorative dental care for the Goshen community — led by{' '}

@@ -26,6 +26,16 @@ export default function PageHero({ eyebrow, title, subtitle, crumbs = [] }) {
         <h1 className="mt-3 max-w-3xl text-4xl font-semibold leading-tight sm:text-5xl">{title}</h1>
         {subtitle && <p className="mt-5 max-w-2xl text-lg text-brand-200">{subtitle}</p>}
       </div>
+
+      {/* soft curve into the page body */}
+      <svg
+        className="absolute inset-x-0 bottom-0 h-10 w-full text-white sm:h-14"
+        viewBox="0 0 1440 80"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path d="M0 80V40c240 36 480 36 720 18S1200 4 1440 22v58H0Z" fill="currentColor" />
+      </svg>
     </section>
   )
 }

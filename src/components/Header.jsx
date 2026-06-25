@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { practice, services } from '../data'
 import Icon from './Icon'
+import Logo from './Logo'
 
 const nav = [
   { to: '/', label: 'Home' },
@@ -10,6 +11,10 @@ const nav = [
   { to: '/new-patients', label: 'New Patients' },
   { to: '/contact', label: 'Contact' },
 ]
+
+// Routes that render a dark PageHero — the transparent header sits on a dark
+// background here, so its text needs to be light until the user scrolls.
+const DARK_HERO_ROUTES = ['/about', '/services', '/new-patients', '/contact']
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false)
@@ -29,41 +34,49 @@ export default function Header() {
     setServicesOpen(false)
   }, [location])
 
+  const onDarkRoute =
+    DARK_HERO_ROUTES.includes(location.pathname) || location.pathname.startsWith('/services/')
+  const solid = scrolled || open
+  // Light-colored header text: only when sitting on a dark hero and not solid yet.
+  const onDark = onDarkRoute && !solid
+
+  const linkBase = 'rounded-full px-4 py-2 text-sm font-medium transition'
+  const linkColor = (isActive) =>
+    onDark
+      ? isActive
+        ? 'text-white'
+        : 'text-white/85 hover:text-white'
+      : isActive
+        ? 'text-brand-600'
+        : 'text-brand-800 hover:text-brand-600'
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled || open ? 'bg-white/95 shadow-soft backdrop-blur' : 'bg-transparent'
+        solid ? 'border-b border-brand-100 bg-white/90 backdrop-blur-md' : 'border-b border-transparent bg-transparent'
       }`}
     >
       {/* top utility bar */}
-      <div className="hidden bg-brand-800 text-brand-50 lg:block">
+      <div className="hidden bg-brand-950 text-brand-100 lg:block">
         <div className="container-x flex items-center justify-between py-2 text-xs">
           <span className="inline-flex items-center gap-2">
-            <Icon name="pin" className="h-4 w-4" />
+            <Icon name="pin" className="h-4 w-4 text-brand-400" />
             {practice.address.street}, {practice.address.city}, {practice.address.state} {practice.address.zip}
           </span>
           <div className="flex items-center gap-6">
             <span className="inline-flex items-center gap-2">
-              <Icon name="clock" className="h-4 w-4" /> Mon–Thu 8–5 · Fri 8–2
+              <Icon name="clock" className="h-4 w-4 text-brand-400" /> Mon–Thu 8–5 · Fri 8–2
             </span>
             <a href={practice.phoneHref} className="inline-flex items-center gap-2 font-semibold hover:text-accent-300">
-              <Icon name="phone" className="h-4 w-4" /> {practice.phone}
+              <Icon name="phone" className="h-4 w-4 text-brand-400" /> {practice.phone}
             </a>
           </div>
         </div>
       </div>
 
       <div className="container-x flex items-center justify-between py-3">
-        <Link to="/" className="group flex items-center gap-3" aria-label={practice.name}>
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-600 text-white shadow-soft transition group-hover:bg-brand-700">
-            <Icon name="tooth" className="h-6 w-6" filled />
-          </span>
-          <span className="leading-tight">
-            <span className="block font-display text-lg font-600 text-brand-900">Scotchtown</span>
-            <span className="block text-[11px] font-semibold uppercase tracking-[0.25em] text-brand-500">
-              Dentistry
-            </span>
-          </span>
+        <Link to="/" aria-label={practice.name} className="group">
+          <Logo tone={onDark ? 'dark' : 'light'} />
         </Link>
 
         {/* desktop nav */}
@@ -78,11 +91,7 @@ export default function Header() {
               >
                 <NavLink
                   to={item.to}
-                  className={({ isActive }) =>
-                    `flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium transition hover:text-brand-600 ${
-                      isActive ? 'text-brand-600' : 'text-brand-800'
-                    }`
-                  }
+                  className={({ isActive }) => `flex items-center gap-1 ${linkBase} ${linkColor(isActive)}`}
                 >
                   {item.label}
                   <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -94,7 +103,7 @@ export default function Header() {
                     servicesOpen ? 'visible opacity-100' : 'invisible opacity-0'
                   }`}
                 >
-                  <div className="overflow-hidden rounded-2xl bg-white p-2 shadow-card ring-1 ring-brand-100">
+                  <div className="overflow-hidden rounded-2xl border border-brand-100 bg-white p-2">
                     {item.children.map((s) => (
                       <Link
                         key={s.slug}
@@ -118,11 +127,7 @@ export default function Header() {
                 key={item.to}
                 to={item.to}
                 end={item.to === '/'}
-                className={({ isActive }) =>
-                  `rounded-full px-4 py-2 text-sm font-medium transition hover:text-brand-600 ${
-                    isActive ? 'text-brand-600' : 'text-brand-800'
-                  }`
-                }
+                className={({ isActive }) => `${linkBase} ${linkColor(isActive)}`}
               >
                 {item.label}
               </NavLink>
@@ -135,7 +140,9 @@ export default function Header() {
 
         {/* mobile toggle */}
         <button
-          className="flex h-11 w-11 items-center justify-center rounded-xl text-brand-800 ring-1 ring-brand-200 lg:hidden"
+          className={`flex h-11 w-11 items-center justify-center rounded-xl ring-1 transition lg:hidden ${
+            onDark ? 'text-white ring-white/30' : 'text-brand-800 ring-brand-200'
+          }`}
           onClick={() => setOpen((v) => !v)}
           aria-label="Toggle menu"
           aria-expanded={open}
