@@ -17,6 +17,9 @@ export const practice = {
   },
   mapsQuery: '301+Main+St+Suite+C,+Goshen,+NY+10924',
   yearsServing: '10+',
+  // New patient intake form (PDF). Swap for a self-hosted /forms copy when available.
+  newPatientFormUrl:
+    'https://cdn.hibuwebsites.com/2aec8195ee2d40098dea0d5c4de75f43/files/uploaded/Dr.%20Torres_New_Patient_Form.pdf',
 }
 
 export const hours = [

@@ -18,6 +18,9 @@ const paths = {
   arrow: 'M5 12h14m-6-6l6 6-6 6',
   star: 'M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 21l1.1-6.5L2.6 9.8l6.5-.9L12 3z',
   quote: 'M7 7h4v4c0 3-2 5-4 6m6-10h4v4c0 3-2 5-4 6',
+  doc: 'M7 3h7l5 5v13H7V3zm7 0v5h5M9.5 13h5m-5 3.5h5',
+  download: 'M12 4v10m0 0l-4-4m4 4l4-4M5 19h14',
+  print: 'M7 8V3h10v5M7 17H5a2 2 0 01-2-2v-4a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2h-2m-10 0h10v4H7v-4z',
 }
 
 export default function Icon({ name, className = 'h-6 w-6', filled = false }) {

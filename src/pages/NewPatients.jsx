@@ -83,6 +83,56 @@ export default function NewPatients() {
         </div>
       </section>
 
+      {/* Patient forms */}
+      <section className="container-x py-16 sm:py-20">
+        <Reveal className="overflow-hidden rounded-[2rem] bg-brand-900 text-white ring-1 ring-brand-800">
+          <div className="grid items-center gap-8 p-8 sm:p-12 lg:grid-cols-5">
+            <div className="lg:col-span-3">
+              <p className="eyebrow text-accent-300">Save time at your visit</p>
+              <h2 className="mt-3 text-2xl font-semibold sm:text-3xl">New patient forms</h2>
+              <p className="mt-4 max-w-xl text-brand-200">
+                Get a head start by downloading and completing your new patient form before you
+                arrive. Print it, fill it out at home, and bring it with you — it helps us get you
+                seen faster.
+              </p>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                <a
+                  href={practice.newPatientFormUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-accent"
+                >
+                  <Icon name="download" className="h-4 w-4" /> Download Form (PDF)
+                </a>
+                <a
+                  href={practice.newPatientFormUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-outline border-white/30 bg-white/10 text-white hover:bg-white/20"
+                >
+                  <Icon name="print" className="h-4 w-4" /> View &amp; Print
+                </a>
+              </div>
+              <p className="mt-4 text-xs text-brand-400">
+                Can’t print at home? No problem — arrive about 10 minutes early and we’ll have the
+                forms ready for you.
+              </p>
+            </div>
+            <div className="lg:col-span-2">
+              <div className="mx-auto flex max-w-xs items-center gap-4 rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
+                <span className="flex h-14 w-14 flex-none items-center justify-center rounded-xl bg-accent-400 text-brand-950">
+                  <Icon name="doc" className="h-7 w-7" />
+                </span>
+                <div>
+                  <p className="font-semibold text-white">Dr. Torres — New Patient Form</p>
+                  <p className="text-sm text-brand-300">PDF · opens in a new tab</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
       {/* Insurance & financing */}
       <section className="container-x py-20">
         <Reveal className="mx-auto max-w-2xl text-center">
