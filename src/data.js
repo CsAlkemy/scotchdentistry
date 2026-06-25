@@ -38,9 +38,9 @@ const img = (id, w = 1200) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`
 
 export const photos = {
-  heroSmile: img('1438761681033-6461ffad8d80', 1600),
+  heroSmile: img('1631051103633-24959376b92d', 1600),
   office: img('1629909613654-28e377c37b09', 1400),
-  dentistPortrait: img('1612349317150-e413f6a5b16d', 1000),
+  dentistPortrait: img('1584467735867-4297ae2ebcee', 1000),
   chairside: img('1588776814546-1ffcf47267a5', 1400),
   smilingPatient: img('1601049541289-9b1b7bbbfe19', 1200),
   family: img('1576091160550-2173dba999ef', 1200),

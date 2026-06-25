@@ -50,19 +50,6 @@ export default function Home() {
               alt="Happy patient with a healthy smile"
               className="aspect-[4/5] w-full rounded-[2.5rem] ring-1 ring-brand-100 sm:aspect-square"
             />
-            <div className="absolute -bottom-6 -left-4 hidden rounded-2xl bg-white p-4 ring-1 ring-brand-100 sm:flex sm:items-center sm:gap-3">
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-100 text-accent-600">
-                <Icon name="star" className="h-6 w-6" filled />
-              </span>
-              <div>
-                <p className="text-sm font-semibold text-brand-900">Loved by families</p>
-                <p className="text-xs text-brand-500">Goshen’s gentle dental team</p>
-              </div>
-            </div>
-            <div className="absolute -right-4 top-8 hidden rounded-2xl bg-brand-700 p-4 text-white ring-1 ring-white/10 lg:block">
-              <p className="font-display text-2xl font-semibold">{practice.yearsServing}</p>
-              <p className="text-xs text-brand-200">years caring for smiles</p>
-            </div>
           </div>
         </div>
       </section>
